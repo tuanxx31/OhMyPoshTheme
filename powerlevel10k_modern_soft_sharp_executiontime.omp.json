@@ -1,0 +1,119 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "background": "#CBA6F7",
+          "foreground": "#1E1E2E",
+          "style": "powerline",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "type": "os",
+          "powerline_symbol": ""
+        },
+        {
+          "background": "#F38BA8",
+          "foreground": "#1E1E2E",
+          "powerline_symbol": "",
+          "options": {
+            "style": "full"
+          },
+          "style": "powerline",
+          "template": "  ",
+          "type": "root"
+        },
+        {
+          "background": "#89B4FA",
+          "foreground": "#1E1E2E",
+          "powerline_symbol": "",
+          "options": {
+            "style": "full"
+          },
+          "style": "powerline",
+          "template": " {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "background": "#A6E3A1",
+          "foreground": "#1E1E2E",
+          "powerline_symbol": "",
+          "style": "powerline",
+          "template": " {{ .HEAD }} ",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#A6E3A1",
+          "foreground": "#1E1E2E",
+          "style": "powerline",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}",
+          "type": "python",
+          "powerline_symbol": "",
+          "invert_powerline": true
+        },
+        {
+          "background": "#74C7EC",
+          "foreground": "#1E1E2E",
+          "style": "powerline",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "type": "go",
+          "powerline_symbol": "",
+          "invert_powerline": true
+        },
+        {
+          "background": "#FAB387",
+          "foreground": "#1E1E2E",
+          "style": "powerline",
+          "template": "  {{ .FormattedMs }} ",
+          "type": "executiontime",
+          "powerline_symbol": "",
+          "invert_powerline": true,
+          "options": {
+            "threshold": 0,
+            "style": "austin",
+            "always_enabled": true
+          }
+        },
+        {
+          "background": "#313244",
+          "foreground": "#CDD6F4",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "style": "powerline",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "type": "time",
+          "powerline_symbol": "",
+          "invert_powerline": true
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#A6E3A1",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#F38BA8{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "❯ ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
+}
